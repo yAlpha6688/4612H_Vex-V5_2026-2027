@@ -1,5 +1,7 @@
 #include "vex.h"
 
+#include "vars.hpp"
+
 namespace helpers {
     /**
      * @brief clamps `value` between `lo` and `hi`

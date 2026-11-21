@@ -1,5 +1,6 @@
 #include "vex.h"
 
+#include "vars.hpp"
 #include "helpers.hpp"
 
 namespace helpers {
