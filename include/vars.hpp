@@ -1,17 +1,7 @@
 #include "vex.h"
 
-namespace konstants {
+namespace devices {
     namespace drive {
-        //dt values
-        constexpr vex::brakeType driveStopMode = coast;
-        constexpr vex::brakeType autonStopMode = hold;
-        constexpr double autonSpeed = 50;
-
-        //wheel values
-        constexpr double pi = 3.14159265358979;
-        constexpr double wheelDiameter = 3.25; //inches
-        constexpr double gearRatio = 1.0; // motor turns per ONE wheel turn
-
         //dt motors - all green cartridges
         vex::motor driveMotorL1 = vex::motor(vex::PORT2, vex::ratio18_1, true);
         vex::motor driveMotorL2 = vex::motor(vex::PORT1, vex::ratio18_1, false);
@@ -27,17 +17,6 @@ namespace konstants {
         vex::inertial turnyTurn = vex::inertial(vex::PORT8, vex::right);
     }
     namespace tools {
-        //lift values
-        constexpr double liftUpSpeed = 30;
-        constexpr double liftDownSpeed = 30;
-        constexpr double liftRatio = 1.0;    // motor turns per lift gear turn
-
-        //intake values
-        constexpr double suckSpeed = 80;
-
-        //claw values
-        constexpr double grabSpeed = 80;
-
         //controller
         vex::controller clickyClick = vex::controller();
 
@@ -53,6 +32,31 @@ namespace konstants {
 
         //claw intake - no cartridge
         vex::motor suckySuck1 = vex::motor(vex::PORT11, false);
+    }
+}
+namespace konstants {
+    namespace drive {
+        //dt values
+        constexpr vex::brakeType driveStopMode = coast;
+        constexpr vex::brakeType autonStopMode = hold;
+        constexpr double autonSpeed = 50;
+
+        //wheel values
+        constexpr double pi = 3.14159265358979;
+        constexpr double wheelDiameter = 3.25; //inches
+        constexpr double gearRatio = 1.0; // motor turns per ONE wheel turn
+    }
+    namespace tools {
+        //lift values
+        constexpr double liftUpSpeed = 30;
+        constexpr double liftDownSpeed = 30;
+        constexpr double liftRatio = 1.0;    // motor turns per lift gear turn
+
+        //intake values
+        constexpr double suckSpeed = 80;
+
+        //claw values
+        constexpr double grabSpeed = 80;
     }
     namespace tuning{
         namespace driveProp {
