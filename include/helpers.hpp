@@ -30,7 +30,7 @@ namespace helpers {
     /**
      * @brief Calibrates the given inertial and waits till it is finished
      * 
-     * @param inertial the inertial that should be calibrated
+     * @param inertial the inertial that should be calibrated (default --> `konstants::drive::turnyTurn`)
      * 
      * @returns Nothing
      */
