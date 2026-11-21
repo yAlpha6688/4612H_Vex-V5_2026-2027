@@ -3,14 +3,14 @@
 namespace konstants {
     namespace drive {
         //dt values
-        constexpr vex::brakeType DRIVE_STOP_MODE = coast;
-        constexpr vex::brakeType AUTON_STOP_MODE = hold;
-        constexpr double DEFAULT_AUTON_SPEED = 50;
+        constexpr vex::brakeType driveStopMode = coast;
+        constexpr vex::brakeType autonStopMode = hold;
+        constexpr double autonSpeed = 50;
 
         //wheel values
-        constexpr double PIE = 3.14159265358979;
-        constexpr double WHEEL_DIAMETER = 3.25; //inches
-        constexpr double GEAR_RATIO = 1.0; // motor turns per ONE wheel turn
+        constexpr double pi = 3.14159265358979;
+        constexpr double wheelDiameter = 3.25; //inches
+        constexpr double gearRatio = 1.0; // motor turns per ONE wheel turn
 
         //dt motors - all green cartridges
         vex::motor driveMotorL1 = vex::motor(vex::PORT2, vex::ratio18_1, true);
@@ -27,15 +27,15 @@ namespace konstants {
     }
     namespace tools {
         //lift values
-        constexpr double LIFT_UP_SPEED = 30;
-        constexpr double LIFT_DOWN_SPEED = 30;
-        constexpr double LIFT_RATIO = 1.0;    // motor turns per lift gear turn
+        constexpr double liftUpSpeed = 30;
+        constexpr double liftDownSpeed = 30;
+        constexpr double liftRatio = 1.0;    // motor turns per lift gear turn
 
         //intake values
-        constexpr double SUCK_SPEED = 80;
+        constexpr double suckSpeed = 80;
 
         //claw values
-        constexpr double GRAB_SPEED = 80;
+        constexpr double grabSpeed = 80;
 
         //controller
         vex::controller clickyClick = vex::controller();
@@ -54,14 +54,17 @@ namespace konstants {
         vex::motor suckySuck1 = vex::motor(vex::PORT11, false);
     }
     namespace tuning{
-        //PID konstants
-        constexpr double DRIVE_KP = 0.35;
-        constexpr double HEADING_KP = 1.5;
+        namespace driveProp {
+            //PID konstants
+            constexpr double driveKP = 0.35;
+            constexpr double headingKP = 1.5;
 
-        //other tuning values
-        constexpr double MIN_DRIVE_SPEED = 8;
-        constexpr double DRIVE_TOLERANCE = 5;
-        constexpr double STICK_DEADBAND = 5; //out of 100
+            //other values
+            constexpr double minSpeed = 8;
+            constexpr double tolerance = 5;
+        }
+
+        constexpr double STICK_DEADBAND = 5;
     }
 }
 namespace changings {
