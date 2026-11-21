@@ -28,7 +28,7 @@ namespace helpers {
     double distance_to_degrees(double distance, double wheelDiameter, double gearRatio);
 
     /**
-     * @brief Calibrates the given inertial and waits till it is finished
+     * @brief Calibrates the given inertial and waits until it is finished
      * 
      * @param inertial the inertial that should be calibrated (default --> `konstants::drive::turnyTurn`)
      * 
