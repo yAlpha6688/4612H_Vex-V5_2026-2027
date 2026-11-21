@@ -64,7 +64,7 @@ namespace konstants {
             constexpr double tolerance = 5;
         }
 
-        constexpr double STICK_DEADBAND = 5;
+        constexpr double stickDeadband = 5;
     }
 }
 namespace changings {
