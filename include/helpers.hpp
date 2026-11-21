@@ -26,4 +26,13 @@ namespace helpers {
      * @warning `wheelDiameter` cannot be `0`
      */
     double distance_to_degrees(double distance, double wheelDiameter, double gearRatio);
+
+    /**
+     * @brief Calibrates the given inertial and waits till it is finished
+     * 
+     * @param inertial the inertial that should be calibrated
+     * 
+     * @returns Nothing
+     */
+    void calibrateInertial(vex::inertial inertial);
 }
