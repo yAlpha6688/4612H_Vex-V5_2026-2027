@@ -11,4 +11,10 @@ namespace helpers {
         double degrees = (distance * 360.0 * gearRatio) / (konstants::drive::pi * wheelDiameter);
         return degrees;
     }
+    void calibrateInertial(vex::inertial inertial) {
+        inertial.calibrate();
+        while (inertial.isCalibrating()) {
+            vex::wait(100, vex::msec);
+        }
+    }
 }
