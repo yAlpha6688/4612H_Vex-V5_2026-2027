@@ -31,63 +31,56 @@ namespace devices {
     vex::motor suckySuck1 = vex::motor(vex::PORT11, false);
 }
 namespace konstants {
-    namespace drive {
-        //dt values
-        constexpr vex::brakeType driveStopMode = coast;
-        constexpr vex::brakeType autonStopMode = hold;
-        constexpr double autonSpeed = 50;
+    //dt values
+    constexpr vex::brakeType driveStopMode = coast;
+    constexpr vex::brakeType autonStopMode = hold;
+    constexpr double autonSpeed = 50;
 
-        //wheel values
-        constexpr double pi = 3.14159265358979;
-        constexpr double wheelDiameter = 3.25; //inches
-        constexpr double gearRatio = 1.0; // motor turns per ONE wheel turn
+    //wheel values
+    constexpr double pi = 3.14159265358979;
+    constexpr double wheelDiameter = 3.25; //inches
+    constexpr double gearRatio = 1.0; // motor turns per ONE wheel turn
+
+    //lift values
+    constexpr double liftUpSpeed = 30;
+    constexpr double liftDownSpeed = 30;
+    constexpr double liftRatio = 1.0;    // motor turns per lift gear turn
+
+    //intake values
+    constexpr double suckSpeed = 80;
+
+    //claw values
+    constexpr double grabSpeed = 80;
+
+    //driveProp konstants
+    namespace driveProp {
+        //PID konstants
+        constexpr double driveKP = 0.35;
+        constexpr double headingKP = 1.5;
+
+        //other values
+        constexpr double minSpeed = 8;
+        constexpr double tolerance = 5;
     }
-    namespace tools {
-        //lift values
-        constexpr double liftUpSpeed = 30;
-        constexpr double liftDownSpeed = 30;
-        constexpr double liftRatio = 1.0;    // motor turns per lift gear turn
-
-        //intake values
-        constexpr double suckSpeed = 80;
-
-        //claw values
-        constexpr double grabSpeed = 80;
-    }
-    namespace tuning{
-        namespace driveProp {
-            //PID konstants
-            constexpr double driveKP = 0.35;
-            constexpr double headingKP = 1.5;
-
-            //other values
-            constexpr double minSpeed = 8;
-            constexpr double tolerance = 5;
-        }
-
-        constexpr double stickDeadband = 5;
-    }
+    //other konstants
+    constexpr double stickDeadband = 5;
 }
 namespace changings {
-    namespace drive {
-        //speed
-        bool fastMode = false;
-        double driveFactor = 1;
-        double turnFactor = 1;
+    //speed
+    bool fastMode = false;
+    double driveFactor = 1;
+    double turnFactor = 1;
 
-        //controller
-        double fwrd = 0;
-        double turn = 0;
-    }
-    namespace tools {
-        //currently pressed bools
-        bool yPressed = false;
-        bool upPressed = false;
-        bool downPressed = false;
+    //controller
+    double fwrd = 0;
+    double turn = 0;
+    //currently pressed bools
+    bool yPressed = false;
+    bool upPressed = false;
+    bool downPressed = false;
 
-        //was pressed bools
-        bool yWasPressed = false;
-        bool upWasPressed = false;
-        bool downWasPressed = false;
-    }
+    //was pressed bools
+    bool yWasPressed = false;
+    bool upWasPressed = false;
+    bool downWasPressed = false;
 }
