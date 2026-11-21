@@ -67,23 +67,23 @@ namespace konstants {
 namespace changings {
     namespace drive {
         //speed
-        bool            fastMode              = false;
-        double          driveFactor           = 1;
-        double          turnFactor            = 1;
+        bool fastMode = false;
+        double driveFactor = 1;
+        double turnFactor = 1;
 
         //controller
-        double          fwrd                  = 0;
-        double          turn                  = 0;
+        double fwrd = 0;
+        double turn = 0;
     }
     namespace tools {
         //currently pressed bools
-        bool            yPressed              = false;
-        bool            upPressed             = false;
-        bool            downPressed           = false;
+        bool yPressed = false;
+        bool upPressed = false;
+        bool downPressed = false;
 
         //was pressed bools
-        bool            yWasPressed           = false;
-        bool            upWasPressed          = false;
-        bool            downWasPressed        = false;
+        bool yWasPressed = false;
+        bool upWasPressed = false;
+        bool downWasPressed = false;
     }
 }
