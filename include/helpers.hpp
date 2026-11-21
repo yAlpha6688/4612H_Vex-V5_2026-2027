@@ -34,5 +34,5 @@ namespace helpers {
      * 
      * @returns Nothing
      */
-    void calibrateInertial(vex::inertial inertial = konstants::drive::turnyTurn);
+    void calibrateInertial(vex::inertial inertial = devices::drive::turnyTurn);
 }
