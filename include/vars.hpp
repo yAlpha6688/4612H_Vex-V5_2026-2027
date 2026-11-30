@@ -66,8 +66,6 @@ namespace devices {
     //claw intake - no cartridge
     inline vex::motor suckySuck1(vex::PORT11, false);
 }
-
-/* vars */
 namespace changings {
     //speed
     inline bool fastMode = false;
