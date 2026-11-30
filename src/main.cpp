@@ -19,7 +19,21 @@ vex::brain thinkyThink;
 
 /* pre-auton */
 void pre_auton(void) {
+    //calibrate inertial
+    helpers::calibrateInertial();
 
+    //drive train
+    devices::dt.setStopping(konstants::autonStopMode);
+    devices::dt.setMaxTorque(100, vex::percent);
+
+    devices::liftyLift.setStopping(vex::hold);
+    devices::liftyLift.setMaxTorque(100, vex::percent);
+
+    devices::grabbyGrab.setStopping(vex::hold);
+    devices::grabbyGrab.setMaxTorque(100, vex::percent);
+
+    devices::suckySuck1.setStopping(vex::hold);
+    devices::grabbyGrab.setMaxTorque(100, vex::percent);
 }
 
 /* auton */
