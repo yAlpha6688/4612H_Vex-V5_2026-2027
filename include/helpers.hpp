@@ -25,7 +25,7 @@ namespace helpers {
      * 
      * @warning `wheelDiameter` cannot be `0`
      */
-    double distance_to_degrees(double distance, double wheelDiameter = konstants::drive::wheelDiameter, double gearRatio = konstants::drive::gearRatio);
+    double distance_to_degrees(double distance, double wheelDiameter = konstants::wheelDiameter, double gearRatio = konstants::gearRatio);
 
     /**
      * @brief Calibrates the given inertial and waits until it is finished
@@ -34,5 +34,5 @@ namespace helpers {
      * 
      * @returns Nothing
      */
-    void calibrateInertial(vex::inertial inertial = devices::drive::turnyTurn);
+    void calibrateInertial(vex::inertial inertial = devices::turnyTurn);
 }
