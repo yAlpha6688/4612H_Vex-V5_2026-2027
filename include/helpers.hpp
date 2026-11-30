@@ -18,14 +18,10 @@ namespace helpers {
      * @brief Changes distance needed to travel to degrees needed to turn
      * 
      * @param distance distance in inches to travel
-     * @param wheelDiameter diameter of wheel in inches (default value --> `konstants::drive::wheelDiameter`)
-     * @param gearRatio number of motor turns per 1 wheel turn (default value --> `konstants::drive::gearRatio`)
      * 
-     * @returns Returns the number of degrees needed for the wheels to turn in order to trave `distance` inches 
-     * 
-     * @warning `wheelDiameter` cannot be `0`
+     * @returns Returns the number of degrees needed for the wheels to turn in order to trave `distance` inches
      */
-    double distance_to_degrees(double distance, double wheelDiameter = konstants::wheelDiameter, double gearRatio = konstants::gearRatio);
+    double distance_to_degrees(double distance);
 
     /**
      * @brief Calibrates the given inertial and waits until it is finished
