@@ -38,23 +38,23 @@ void pre_auton(void) {
 
 /* auton */
 void autonomous(void) {
-
+    
 }
 
 /* user control */
 void usercontrol(void) {
-  
+    
 }
 
 /* main */
 int main() {
-  fightyFight.autonomous(autonomous);
-  fightyFight.drivercontrol(usercontrol);
+    fightyFight.autonomous(autonomous);
+    fightyFight.drivercontrol(usercontrol);
 
-  pre_auton();
+    pre_auton();
 
-  //prevent main from exiting with an infinite loop
-  while (true) {
-    vex::wait(100, vex::msec);
-  }
+    //prevent main from exiting with an infinite loop
+    while (true) {
+        vex::wait(100, vex::msec);
+    }
 }
