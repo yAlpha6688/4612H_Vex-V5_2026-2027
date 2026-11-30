@@ -10,7 +10,7 @@ namespace devices {
     //dt motor groups
     vex::motor_group leftDT(driveMotorL1, driveMotorL2);
     vex::motor_group rightDT(driveMotorR1, driveMotorR2);
-    vex::motor_group fullDT(driveMotorL1, driveMotorL1, driveMotorR1, driveMotorR2);
+    vex::motor_group dt(driveMotorL1, driveMotorL1, driveMotorR1, driveMotorR2);
 
     //inertial sensor
     vex::inertial turnyTurn = vex::inertial(vex::PORT8, vex::right);
