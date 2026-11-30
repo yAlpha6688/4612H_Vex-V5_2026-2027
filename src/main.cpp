@@ -17,22 +17,22 @@ vex::competition fightyFight;
 //brain
 vex::brain thinkyThink;
 
-//pre-auton
+/* pre-auton */
 void pre_auton(void) {
 
 }
 
-//auton
+/* auton */
 void autonomous(void) {
 
 }
 
-//user control
+/* user control */
 void usercontrol(void) {
   
 }
 
-//main
+/* main */
 int main() {
   fightyFight.autonomous(autonomous);
   fightyFight.drivercontrol(usercontrol);
