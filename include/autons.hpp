@@ -1,7 +1,7 @@
 #include "vex.h"
 #include "vars.hpp"
 
-namespace driveFuncs{
+namespace drive{
     //PID konstants
     constexpr double driveKP = 0.35;
     constexpr double headingKP = 1.5;
