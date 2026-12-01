@@ -22,17 +22,7 @@ namespace konstants {
 
     //claw values
     constexpr double grabSpeed = 80;
-
-    //driveProp konstants
-    namespace driveProp {
-        //PID konstants
-        constexpr double driveKP = 0.35;
-        constexpr double headingKP = 1.5;
-
-        //other values
-        constexpr double minSpeed = 8;
-        constexpr double tolerance = 5;
-    }
+    
     //other konstants
     constexpr double stickDeadband = 5;
 }
