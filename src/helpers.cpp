@@ -8,10 +8,9 @@ namespace helpers {
         return fmax(lo, fmin(hi, value));
     }
     double distance_to_degrees(double distance) {
-        double degrees = (distance * 360.0 * konstants::gearRatio) / (konstants::pi * konstants::wheelDiameter);
-        return degrees;
+        return (distance * 360.0 * konstants::gearRatio) / (konstants::pi * konstants::wheelDiameter);
     }
-    void calibrateInertial(vex::inertial inertial) {
+    void calibrateInertial(vex::inertial& inertial) {
         inertial.calibrate();
         while (inertial.isCalibrating()) {
             vex::wait(100, vex::msec);
