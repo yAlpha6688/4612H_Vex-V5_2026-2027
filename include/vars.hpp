@@ -46,7 +46,7 @@ namespace devices {
     //dt motor groups
     inline vex::motor_group leftDT(driveMotorL1, driveMotorL2);
     inline vex::motor_group rightDT(driveMotorR1, driveMotorR2);
-    inline vex::motor_group dt(driveMotorL1, driveMotorL1, driveMotorR1, driveMotorR2);
+    inline vex::motor_group DT(driveMotorL1, driveMotorL1, driveMotorR1, driveMotorR2);
 
     //inertial sensor
     inline vex::inertial turnyTurn(vex::PORT8, vex::right);
