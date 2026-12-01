@@ -11,6 +11,7 @@
 
 #include "vars.hpp"
 #include "helpers.hpp"
+#include "autons.hpp"
 
 //competition
 vex::competition fightyFight;
