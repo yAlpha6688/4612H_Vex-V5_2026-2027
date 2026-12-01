@@ -8,7 +8,6 @@
 /*----------------------------------------------------------------------------*/
 
 #include "vex.h"
-
 #include "vars.hpp"
 #include "helpers.hpp"
 #include "autons.hpp"

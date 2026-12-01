@@ -1,5 +1,4 @@
 #include "vex.h"
-
 #include "vars.hpp"
 
 namespace driveFuncs{
