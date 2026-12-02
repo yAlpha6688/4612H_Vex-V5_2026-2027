@@ -8,7 +8,7 @@ namespace drive{
         double target = helpers::distance_to_degrees(distance);
         devices::DT.spinFor(target, vex::degrees);
     }
-    void prop(double distance, bool ynHeadingCorrection, double maxSpeed) {
+    void prop(double distance, bool ynHeadingCorrection, int maxSpeed) {
         devices::DT.stop();
         double target = helpers::distance_to_degrees(distance);
         double startHeading = devices::turnyTurn.rotation();
