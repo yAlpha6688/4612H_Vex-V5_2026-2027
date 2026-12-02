@@ -2,13 +2,12 @@
 #include "vars.hpp"
 
 namespace drive{
-    //PID konstants
-    constexpr double driveKP = 0.35;
-    constexpr double headingKP = 1.5;
-
-    //other values
-    constexpr double minSpeed = 8;
-    constexpr double tolerance = 5;
+    //prop konstants
+    constexpr double propDriveKP = 0.35;
+    constexpr double propHeadingKP = 1.5;
+    constexpr double propMinSpeed = 8;
+    constexpr double propTolerance = 5;
+    constexpr int propNumOvercorrections = 3;
 
     /**
      * @brief Makes the drive base spin forward to travel a certain distance
