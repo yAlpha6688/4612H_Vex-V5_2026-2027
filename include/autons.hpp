@@ -36,3 +36,17 @@ namespace drive{
      */
     void prop(double distance, bool headingCorrection = false, int maxSpeed = propMaxSpeed);
 }
+
+namespace turn {
+    //basic constants
+    constexpr int basicMaxSpeed = 50;
+
+    /**
+     * @brief Makes the bot turn the given amount
+     * 
+     * @param degree number of degrees to turn; positive is right and negative is left
+     * 
+     * @warning No correction
+     */
+    void basic(double degree, int maxSpeed = basicMaxSpeed);
+}
