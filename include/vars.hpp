@@ -5,7 +5,6 @@ namespace konstants {
     //dt values
     constexpr vex::brakeType driveStopMode = coast;
     constexpr vex::brakeType autonStopMode = hold;
-    constexpr double autonSpeed = 50;
 
     //wheel values
     constexpr double pi = 3.14159265358979;
@@ -22,7 +21,7 @@ namespace konstants {
 
     //claw values
     constexpr double grabSpeed = 80;
-    
+
     //other konstants
     constexpr double stickDeadband = 5;
 }

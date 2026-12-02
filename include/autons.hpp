@@ -2,6 +2,9 @@
 #include "vars.hpp"
 
 namespace drive{
+    //basic konstants
+    constexpr int basicMaxSpeed = 50;
+
     //prop konstants
     constexpr double propDriveKP = 0.35;
     constexpr double propHeadingKP = 1.5;
