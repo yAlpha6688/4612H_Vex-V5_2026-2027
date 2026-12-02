@@ -38,3 +38,11 @@ namespace drive{
         devices::DT.stop();
     }
 }
+
+namespace turn {
+    void basic(double degree, int maxSpeed) {
+        devices::DT.setVelocity(maxSpeed, vex::pct);
+        devices::leftDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, false);
+        devices::rightDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, false);
+    }
+}
