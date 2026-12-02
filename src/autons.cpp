@@ -31,7 +31,10 @@ namespace drive{
         }
         position = (devices::leftDT.position(vex::degrees) + devices::rightDT.position(vex::degrees))/2;
         distanceError = target - position;
-        for (int i = 1; i <= propNumOvercorrections; i++) if (fabs(distanceError) > propTolerance) devices::DT.spinFor(distanceError, vex::degrees);
+        for (int i = 1; i <= propNumOvercorrections; i++) {
+            if (fabs(distanceError) > propTolerance) devices::DT.spinFor(distanceError, vex::degrees);
+            vex::wait(10, vex::msec);
+        }
         devices::DT.stop();
     }
 }
