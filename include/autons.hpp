@@ -11,6 +11,7 @@ namespace drive{
     constexpr double propMinSpeed = 8;
     constexpr double propTolerance = 5;
     constexpr int propNumOvercorrections = 3;
+    constexpr int propMaxSpeed = 50;
 
     /**
      * @brief Makes the drive base spin forward to travel a certain distance
@@ -19,7 +20,7 @@ namespace drive{
      * 
      * @warning No correction
      */
-    void basic(double distance);
+    void basic(double distance, int maxSpeed = basicMaxSpeed);
 
     /**
      * @brief Makes the drive base spin forward to travel a certain distance
@@ -33,5 +34,5 @@ namespace drive{
      * 
      * @warning setting `headingCorrection` to `true` sometimes causes bot to un controllably turn
      */
-    void prop(double distance, bool headingCorrection = false, double maxSpeed = konstants::autonSpeed);
+    void prop(double distance, bool headingCorrection = false, int maxSpeed = propMaxSpeed);
 }
