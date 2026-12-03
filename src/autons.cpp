@@ -4,7 +4,7 @@
 
 namespace drive{
     //functions
-    void basic(double distance, double maxSpeed) {
+    void basic(double distance, int maxSpeed) {
         double target = helpers::distance_to_degrees(distance);
         devices::DT.setVelocity(maxSpeed, vex::pct);
         devices::DT.spinFor(target, vex::degrees);
@@ -48,8 +48,8 @@ namespace turn {
     void basic(konstants::Direction direction, double degree, int maxSpeed) {
         devices::DT.setVelocity(maxSpeed, vex::pct);
         if (direction == konstants::Direction::right) {
-            devices::leftDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, false);
-            devices::rightDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, true);
+            devices::leftDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, false);
+            devices::rightDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, true);
         }
         else if (direction == konstants::Direction::left) {
             devices::leftDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, false);
@@ -58,8 +58,8 @@ namespace turn {
     }
     void basic(double degree, int maxSpeed) {
         devices::DT.setVelocity(maxSpeed, vex::pct);
-        devices::leftDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, false);
-        devices::rightDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, true);
+        devices::leftDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, false);
+        devices::rightDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, true);
     }
 }
 
