@@ -36,6 +36,7 @@ namespace drive{
             vex::wait(10, vex::msec);
         }
         devices::DT.stop();
+        vex::wait(50, vex::msec);
     }
 }
 
