@@ -98,7 +98,7 @@ namespace macros {
     /**
      * @brief Turns the toggle a certain number of times
      * 
-     * @param numberOfTurns the number of turns to spin the toggle, up on field side
+     * @param numberOfTurns the number of turns to spin the toggle, up on field side; cannot be less than `1`
      * 
      * @note Bot should start with back to wall and in line with toggle
      */
