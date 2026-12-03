@@ -46,3 +46,7 @@ namespace turn {
         devices::rightDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, true);
     }
 }
+
+namespace lift {
+    
+}
