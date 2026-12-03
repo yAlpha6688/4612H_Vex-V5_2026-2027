@@ -44,6 +44,8 @@ namespace helpers {
      * @brief toggle the auton; short press to change the auton and long press to confirm
      * 
      * @param bumper the bumper to use as the toggler
+     * 
+     * @returns Auton Number; 0 = Basic Right, 1 = Basic Left
      */
-    void auton_toggler(vex::bumper& bumper = devices::pressyPress);
+    int auton_toggler(vex::bumper& bumper = devices::pressyPress);
 }

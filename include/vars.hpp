@@ -1,6 +1,8 @@
 #pragma once
 #include "vex.h"
 
+int autonSelector;
+
 namespace konstants {
     //dt values
     inline const vex::brakeType driveStopMode = vex::coast;
