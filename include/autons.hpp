@@ -106,7 +106,7 @@ namespace macros {
     
     namespace auton {
         /**
-         * @brief Forward, turn 90°, forward into goal, drop 1 pin, move away
+         * @brief Forward, turn 90°, forward into goal, drop 1 pin, move away back in line with starting center
          */
         void forward_turn_90(konstants::Direction direction);
     }
