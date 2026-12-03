@@ -50,7 +50,7 @@ namespace devices {
     //inertial sensor
     inline vex::inertial turnyTurn(vex::PORT8, vex::right);
     //controller
-    inline vex::controller clickyClick();
+    inline vex::controller clickyClick(vex::primary);
 
     //lift motors - both green cartridges
     inline vex::motor liftMotorL1(vex::PORT7, vex::ratio18_1, true   );
