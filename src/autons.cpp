@@ -68,3 +68,7 @@ namespace lift {
 
     }
 }
+
+namespace macros {
+
+}

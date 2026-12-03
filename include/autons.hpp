@@ -94,7 +94,7 @@ namespace lift {
     void basic(konstants::Direction direction, double inches, double maxUpSpeed = basicUpSpeed, double maxDownSpeed = basicDownSpeed);
 }
 
-namespace autonMacros {
+namespace macros {
     /**
      * @brief Turns the toggle a certain number of times
      * 
