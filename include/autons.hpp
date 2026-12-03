@@ -103,4 +103,11 @@ namespace macros {
      * @note Bot should start with back to wall and in line with toggle
      */
     void spin_toggle(int numberOfTurns);
+    
+    namespace auton {
+        /**
+         * @brief Forward, turn 90°, forward into goal, drop 1 pin, move away
+         */
+        void forward_turn_90(konstants::Direction direction);
+    }
 }
