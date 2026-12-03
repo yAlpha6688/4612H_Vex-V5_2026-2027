@@ -66,6 +66,10 @@ namespace turn {
     void basic(konstants::Direction direction, double degree, int maxSpeed = basicMaxSpeed);
 
     /**
+     * @brief Makes the bot turn the given amount
+     * 
+     * @param degree number of degrees to turn; positive is right and negative is left
+     * @param maxSpeed maximum speed of bot
      * 
      * @warning No correction
      */
@@ -87,5 +91,5 @@ namespace lift {
      * 
      * @warning No correction
      */
-    void basic(Direction direction, double inches, double maxUpSpeed = basicUpSpeed, double maxDownSpeed = basicDownSpeed);
+    void basic(konstants::Direction direction, double inches, double maxUpSpeed = basicUpSpeed, double maxDownSpeed = basicDownSpeed);
 }
