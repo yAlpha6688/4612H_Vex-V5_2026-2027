@@ -64,4 +64,7 @@ namespace devices {
 
     //claw intake - no cartridge
     inline vex::motor suckySuck1(vex::PORT11, false);
+
+    //bumper
+    inline vex::bumper pressyPress(thinkyThink.ThreeWirePort.H);
 }
