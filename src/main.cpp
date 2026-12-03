@@ -47,16 +47,7 @@ void autonomous(void) {
     vex::wait(250, vex::msec);
     devices::liftyLift.stop();
     macros::spin_toggle(2);
-    drive::prop(15, 100);
-    devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
-    turn::basic(90, 50);
-    devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
-    drive::basic(22, 100);
-    devices::liftyLift.spin(vex::reverse, 100, vex::pct);
-    vex::wait(750, vex::msec);
-    devices::liftyLift.stop();
-    devices::grabbyGrab.spin(vex::reverse, 100, vex::pct);
-    drive::basic(-12, 100);
+    macros::auton::forward_turn_90(konstants::Direction::right);
 }
 
 /* user control */
