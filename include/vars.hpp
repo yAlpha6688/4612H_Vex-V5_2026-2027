@@ -24,6 +24,16 @@ namespace konstants {
 
     //other konstants
     constexpr double stickDeadband = 5;
+
+    //directions
+    enum class Direction {
+        up,
+        down,
+        left,
+        right,
+        forward,
+        right
+    };
 }
 namespace devices {
     //dt motors - all green cartridges

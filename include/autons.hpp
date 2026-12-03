@@ -69,15 +69,6 @@ namespace lift {
     constexpr int basicUpSpeed = 30;
     constexpr int basicDownSpeed = 30;
 
-    enum class Direction {
-        up,
-        down,
-        left,
-        right,
-        forward,
-        right
-    };
-
     /**
      * @brief Makes the lift move
      * 
