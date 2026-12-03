@@ -63,7 +63,7 @@ namespace turn {
 }
 
 namespace lift {
-    void basic(Direction direction, double inches, double maxUpSpeed, double maxDownSpeed) {
+    void basic(konstants::Direction direction, double inches, double maxUpSpeed, double maxDownSpeed) {
 
     }
 }
