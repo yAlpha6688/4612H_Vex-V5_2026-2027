@@ -44,14 +44,9 @@ void pre_auton(void) {
 void autonomous(void) {
     devices::grabbyGrab.spin(vex::forward, 5, vex::pct);
     devices::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
+    vex::wait(250, vex::msec);
     devices::liftyLift.stop();
-    drive::basic(3);
-    drive::basic(-6, 100);
-    devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
-    drive::basic(3);
-    devices::liftyLift.spinFor(vex::reverse, 750, vex::msec);
-    drive::basic(-6, 100);
-    devices::liftyLift.spinFor(500, vex::msec);
+    macros::spin_toggle(2);
     drive::prop(15, 100);
     devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
     turn::basic(90, 50);
