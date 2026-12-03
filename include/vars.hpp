@@ -14,7 +14,7 @@ namespace konstants {
     //lift values
     constexpr double liftUpSpeed = 30;
     constexpr double liftDownSpeed = 30;
-    constexpr double liftRatio = 1.0;    // motor turns per lift gear turn
+    constexpr double liftRatio = 5; // motor turns per lift gear turn
 
     //intake values
     constexpr double suckSpeed = 80;
