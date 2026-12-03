@@ -35,6 +35,19 @@ namespace drive{
      * @warning setting `headingCorrection` to `true` sometimes causes bot to un controllably turn
      */
     void prop(double distance, bool headingCorrection = false, int maxSpeed = propMaxSpeed);
+
+    /**
+     * @brief Makes the drive base spin forward to travel a certain distance
+     * 
+     * @param distance distance for bot to travel
+     * @param maxSpeed (Optional) maximum speed for bot to travel in percentage
+     * 
+     * @note Correction typically varies by ±1 inch
+     * @note `maxSpeed` capped at 100
+     * 
+     * @warning no heading correction
+     */
+    void prop(double distance, int maxSpeed = propMaxSpeed);
 }
 
 namespace turn {

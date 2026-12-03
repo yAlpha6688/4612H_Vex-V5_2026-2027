@@ -38,6 +38,9 @@ namespace drive{
         devices::DT.stop();
         vex::wait(50, vex::msec);
     }
+    void prop(double distance, int maxSpeed) {
+        prop(distance, false, maxSpeed);
+    }
 }
 
 namespace turn {
