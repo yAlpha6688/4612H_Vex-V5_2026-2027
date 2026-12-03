@@ -78,7 +78,20 @@ namespace macros {
             drive::basic(3);
             devices::liftyLift.spinFor(vex::reverse, 750, vex::msec);
             drive::basic(-6, 100);
-            devices::liftyLift.spinFor(500, vex::msec);
+            devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
+        }
+    }
+    namespace auton {
+        void forward_turn_90(konstants::Direction direction) {
+            drive::prop(15, 100);
+            devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
+            turn::basic(90, 50);
+            drive::basic(22, 100);
+            devices::liftyLift.spin(vex::reverse, 100, vex::pct);
+            vex::wait(900, vex::msec);
+            devices::liftyLift.stop();
+            devices::grabbyGrab.spin(vex::reverse, 100, vex::pct);
+            drive::prop(-22, 100);
         }
     }
 }
