@@ -8,9 +8,9 @@
 /*----------------------------------------------------------------------------*/
 
 #include "vex.h"
-
 #include "vars.hpp"
 #include "helpers.hpp"
+#include "autons.hpp"
 
 //competition
 vex::competition fightyFight;
@@ -23,8 +23,8 @@ void pre_auton(void) {
     helpers::calibrateInertial();
 
     //drive train
-    devices::dt.setStopping(konstants::autonStopMode);
-    devices::dt.setMaxTorque(100, vex::percent);
+    devices::DT.setStopping(konstants::autonStopMode);
+    devices::DT.setMaxTorque(100, vex::percent);
 
     devices::liftyLift.setStopping(vex::hold);
     devices::liftyLift.setMaxTorque(100, vex::percent);

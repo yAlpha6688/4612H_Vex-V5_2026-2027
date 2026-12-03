@@ -1,5 +1,4 @@
 #include "vex.h"
-
 #include "vars.hpp"
 
 namespace helpers {
@@ -24,11 +23,20 @@ namespace helpers {
     double distance_to_degrees(double distance);
 
     /**
+     * @brief Changes degrees needed to turn for bot to degrees needed for wheels
+     * 
+     * @param degreesToTurn number of degrees for bot to turn
+     * 
+     * @returns The number of degrees for wheel to turn in order for bot to turn `degreesToTurn` degrees
+     */
+    double turn_to_degrees(double degreesToTurn);
+
+    /**
      * @brief Calibrates the given inertial and waits until it is finished
      * 
      * @param inertial the inertial that should be calibrated (default --> `konstants::drive::turnyTurn`)
      * 
      * @returns Nothing
      */
-    void calibrateInertial(vex::inertial inertial = devices::turnyTurn);
+    void calibrateInertial(vex::inertial& inertial = devices::turnyTurn);
 }

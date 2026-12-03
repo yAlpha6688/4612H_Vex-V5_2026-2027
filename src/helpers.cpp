@@ -1,5 +1,4 @@
 #include "vex.h"
-
 #include "vars.hpp"
 #include "helpers.hpp"
 
@@ -8,10 +7,13 @@ namespace helpers {
         return fmax(lo, fmin(hi, value));
     }
     double distance_to_degrees(double distance) {
-        double degrees = (distance * 360.0 * konstants::gearRatio) / (konstants::pi * konstants::wheelDiameter);
-        return degrees;
+        return (distance * 360.0 * konstants::gearRatio) / (konstants::pi * konstants::wheelDiameter);
     }
-    void calibrateInertial(vex::inertial inertial) {
+    double turn_to_degrees(double degreesToTurn) {
+        double distanceForWheels = 11 * konstants::pi * degreesToTurn / 360;
+        return distance_to_degrees(distanceForWheels);
+    }
+    void calibrateInertial(vex::inertial& inertial) {
         inertial.calibrate();
         while (inertial.isCalibrating()) {
             vex::wait(100, vex::msec);

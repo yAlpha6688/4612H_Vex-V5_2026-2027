@@ -1,12 +1,10 @@
 #pragma once
-
 #include "vex.h"
 
 namespace konstants {
     //dt values
     constexpr vex::brakeType driveStopMode = coast;
     constexpr vex::brakeType autonStopMode = hold;
-    constexpr double autonSpeed = 50;
 
     //wheel values
     constexpr double pi = 3.14159265358979;
@@ -16,7 +14,7 @@ namespace konstants {
     //lift values
     constexpr double liftUpSpeed = 30;
     constexpr double liftDownSpeed = 30;
-    constexpr double liftRatio = 1.0;    // motor turns per lift gear turn
+    constexpr double liftRatio = 5; // motor turns per lift gear turn
 
     //intake values
     constexpr double suckSpeed = 80;
@@ -24,16 +22,6 @@ namespace konstants {
     //claw values
     constexpr double grabSpeed = 80;
 
-    //driveProp konstants
-    namespace driveProp {
-        //PID konstants
-        constexpr double driveKP = 0.35;
-        constexpr double headingKP = 1.5;
-
-        //other values
-        constexpr double minSpeed = 8;
-        constexpr double tolerance = 5;
-    }
     //other konstants
     constexpr double stickDeadband = 5;
 }
@@ -47,7 +35,7 @@ namespace devices {
     //dt motor groups
     inline vex::motor_group leftDT(driveMotorL1, driveMotorL2);
     inline vex::motor_group rightDT(driveMotorR1, driveMotorR2);
-    inline vex::motor_group dt(driveMotorL1, driveMotorL1, driveMotorR1, driveMotorR2);
+    inline vex::motor_group DT(driveMotorL1, driveMotorL1, driveMotorR1, driveMotorR2);
 
     //inertial sensor
     inline vex::inertial turnyTurn(vex::PORT8, vex::right);
