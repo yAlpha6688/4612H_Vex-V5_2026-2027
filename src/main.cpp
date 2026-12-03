@@ -67,6 +67,16 @@ void autonomous(void) {
 /* user control */
 void usercontrol(void) {
     
+    devices::DT.setStopping(konstants::driveStopMode);
+    bool yPressed = false;
+    bool upPressed = false;
+    bool downPressed = false;
+    bool yWasPressed = false;
+    bool upWasPressed = false;
+    bool downWasPressed = false;
+    bool fastMode = false;
+    double driveFactor = 1;
+    double turnFactor = 1;
 }
 
 /* main */

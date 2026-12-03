@@ -65,22 +65,3 @@ namespace devices {
     //claw intake - no cartridge
     inline vex::motor suckySuck1(vex::PORT11, false);
 }
-namespace changings {
-    //speed
-    inline bool fastMode = false;
-    inline double driveFactor = 1;
-    inline double turnFactor = 1;
-
-    //controller
-    inline double fwrd = 0;
-    inline double turn = 0;
-    //currently pressed bools
-    inline bool yPressed = false;
-    inline bool upPressed = false;
-    inline bool downPressed = false;
-
-    //was pressed bools
-    inline bool yWasPressed = false;
-    inline bool upWasPressed = false;
-    inline bool downWasPressed = false;
-}
