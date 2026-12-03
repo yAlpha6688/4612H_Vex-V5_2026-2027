@@ -3,8 +3,8 @@
 
 namespace konstants {
     //dt values
-    constexpr vex::brakeType driveStopMode = coast;
-    constexpr vex::brakeType autonStopMode = hold;
+    constexpr vex::brakeType driveStopMode = vex::coast;
+    constexpr vex::brakeType autonStopMode = vex::hold;
 
     //wheel values
     constexpr double pi = 3.14159265358979;
@@ -32,7 +32,7 @@ namespace konstants {
         left,
         right,
         forward,
-        right
+        backward
     };
 }
 namespace devices {
