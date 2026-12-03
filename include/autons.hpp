@@ -93,3 +93,14 @@ namespace lift {
      */
     void basic(konstants::Direction direction, double inches, double maxUpSpeed = basicUpSpeed, double maxDownSpeed = basicDownSpeed);
 }
+
+namespace autonMacros {
+    /**
+     * @brief Turns the toggle a certain number of times
+     * 
+     * @param numberOfTurns the number of turns to spin the toggle, up on field side
+     * 
+     * @note Bot should start with back to wall and in line with toggle
+     */
+    void spin_toggle(int numberOfTurns);
+}
