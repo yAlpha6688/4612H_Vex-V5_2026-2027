@@ -20,7 +20,7 @@ vex::brain thinkyThink;
 /* pre-auton */
 void pre_auton(void) {
     //calibrate inertial
-    helpers::calibrateInertial();
+    helpers::calibrate_inertial();
 
     //drive train
     devices::DT.setStopping(konstants::autonStopMode);
