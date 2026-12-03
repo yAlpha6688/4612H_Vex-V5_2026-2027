@@ -17,6 +17,9 @@ vex::competition fightyFight;
 //brain
 vex::brain thinkyThink;
 
+/* variables */
+int autonSelector = 0;
+
 /* pre-auton */
 void pre_auton(void) {
     //calibrate inertial

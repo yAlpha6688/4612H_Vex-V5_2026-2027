@@ -26,19 +26,17 @@ namespace helpers {
         while (timeCounter < 30) {
             if (bumper.pressing()) {
                 timeCounter++;
-                if (!bumperWasPressed) {
-                    devices::clickyClick.rumble(".");
-                    devices::clickyClick.Screen.setCursor(1,1);
-                    devices::clickyClick.Screen.clearLine();
-                    if (autonCounter == 0) devices::clickyClick.Screen.print("Basic Right");
-                    else devices::clickyClick.Screen.print("Basic Left");
-                }
                 bumperWasPressed = true;
             }
             else {
                 timeCounter = 0;
                 if (bumperWasPressed) {
                     autonCounter = (autonCounter == 0) ? 1 : 0;
+                    devices::clickyClick.rumble(".");
+                    devices::clickyClick.Screen.setCursor(1,1);
+                    devices::clickyClick.Screen.clearLine();
+                    if (autonCounter == 0) devices::clickyClick.Screen.print("Basic Right");
+                    else devices::clickyClick.Screen.print("Basic Left");
                 }
                 bumperWasPressed = false;
             }

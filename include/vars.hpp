@@ -1,7 +1,7 @@
 #pragma once
 #include "vex.h"
 
-int autonSelector;
+extern int autonSelector;
 
 namespace konstants {
     //dt values
@@ -38,6 +38,9 @@ namespace konstants {
     };
 }
 namespace devices {
+    //brain
+    extern vex::brain thinkyThink;
+
     //dt motors - all green cartridges
     inline vex::motor driveMotorL1(vex::PORT2, vex::ratio18_1, true);
     inline vex::motor driveMotorL2(vex::PORT1, vex::ratio18_1, false);
