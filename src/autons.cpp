@@ -70,5 +70,15 @@ namespace lift {
 }
 
 namespace macros {
-
+    void spin_toggle(int numberOfTurns) {
+        drive::basic(3);
+        drive::basic(-6, 100);
+        devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
+        for (int i = 1; i < numberOfTurns; i++) {
+            drive::basic(3);
+            devices::liftyLift.spinFor(vex::reverse, 750, vex::msec);
+            drive::basic(-6, 100);
+            devices::liftyLift.spinFor(500, vex::msec);
+        }
+    }
 }
