@@ -3,8 +3,8 @@
 
 namespace konstants {
     //dt values
-    constexpr vex::brakeType driveStopMode = coast;
-    constexpr vex::brakeType autonStopMode = hold;
+    inline const vex::brakeType driveStopMode = vex::coast;
+    inline const vex::brakeType autonStopMode = vex::hold;
 
     //wheel values
     constexpr double pi = 3.14159265358979;
@@ -24,6 +24,16 @@ namespace konstants {
 
     //other konstants
     constexpr double stickDeadband = 5;
+
+    //directions
+    enum class Direction {
+        up,
+        down,
+        left,
+        right,
+        forward,
+        backward
+    };
 }
 namespace devices {
     //dt motors - all green cartridges

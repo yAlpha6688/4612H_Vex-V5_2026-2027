@@ -35,6 +35,19 @@ namespace drive{
      * @warning setting `headingCorrection` to `true` sometimes causes bot to un controllably turn
      */
     void prop(double distance, bool headingCorrection = false, int maxSpeed = propMaxSpeed);
+
+    /**
+     * @brief Makes the drive base spin forward to travel a certain distance
+     * 
+     * @param distance distance for bot to travel
+     * @param maxSpeed (Optional) maximum speed for bot to travel in percentage
+     * 
+     * @note Correction typically varies by ±1 inch
+     * @note `maxSpeed` capped at 100
+     * 
+     * @warning no heading correction
+     */
+    void prop(double distance, int maxSpeed = propMaxSpeed);
 }
 
 namespace turn {
@@ -44,7 +57,19 @@ namespace turn {
     /**
      * @brief Makes the bot turn the given amount
      * 
+     * @param direction the direction for the bot to turn
      * @param degree number of degrees to turn; positive is right and negative is left
+     * @param maxSpeed maximum speed of bot
+     * 
+     * @warning No correction
+     */
+    void basic(konstants::Direction direction, double degree, int maxSpeed = basicMaxSpeed);
+
+    /**
+     * @brief Makes the bot turn the given amount
+     * 
+     * @param degree number of degrees to turn; positive is right and negative is left
+     * @param maxSpeed maximum speed of bot
      * 
      * @warning No correction
      */
@@ -56,15 +81,6 @@ namespace lift {
     constexpr int basicUpSpeed = 30;
     constexpr int basicDownSpeed = 30;
 
-    enum class Direction {
-        up,
-        down,
-        left,
-        right,
-        forward,
-        right
-    };
-
     /**
      * @brief Makes the lift move
      * 
@@ -75,5 +91,5 @@ namespace lift {
      * 
      * @warning No correction
      */
-    void basic(Direction direction, double inches, double maxUpSpeed = basicUpSpeed, double maxDownSpeed = basicDownSpeed);
+    void basic(konstants::Direction direction, double inches, double maxUpSpeed = basicUpSpeed, double maxDownSpeed = basicDownSpeed);
 }

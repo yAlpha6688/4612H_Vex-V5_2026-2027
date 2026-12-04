@@ -4,8 +4,9 @@
 
 namespace drive{
     //functions
-    void basic(double distance) {
+    void basic(double distance, int maxSpeed) {
         double target = helpers::distance_to_degrees(distance);
+        devices::DT.setVelocity(maxSpeed, vex::pct);
         devices::DT.spinFor(target, vex::degrees);
     }
     void prop(double distance, bool ynHeadingCorrection, int maxSpeed) {
@@ -36,17 +37,34 @@ namespace drive{
             vex::wait(10, vex::msec);
         }
         devices::DT.stop();
+        vex::wait(50, vex::msec);
+    }
+    void prop(double distance, int maxSpeed) {
+        prop(distance, false, maxSpeed);
     }
 }
 
 namespace turn {
+    void basic(konstants::Direction direction, double degree, int maxSpeed) {
+        devices::DT.setVelocity(maxSpeed, vex::pct);
+        if (direction == konstants::Direction::right) {
+            devices::leftDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, false);
+            devices::rightDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, true);
+        }
+        else if (direction == konstants::Direction::left) {
+            devices::leftDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, false);
+            devices::rightDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, true);
+        }
+    }
     void basic(double degree, int maxSpeed) {
         devices::DT.setVelocity(maxSpeed, vex::pct);
-        devices::leftDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, false);
-        devices::rightDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, true);
+        devices::leftDT.spinFor(-helpers::turn_to_degrees(degree), vex::degrees, false);
+        devices::rightDT.spinFor(helpers::turn_to_degrees(degree), vex::degrees, true);
     }
 }
 
 namespace lift {
-    
+    void basic(konstants::Direction direction, double inches, double maxUpSpeed, double maxDownSpeed) {
+
+    }
 }

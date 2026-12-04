@@ -34,11 +34,34 @@ void pre_auton(void) {
 
     devices::suckySuck1.setStopping(vex::hold);
     devices::grabbyGrab.setMaxTorque(100, vex::percent);
+
+    devices::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
+    vex::wait(300, vex::msec);
+    devices::liftyLift.stop();
 }
 
 /* auton */
 void autonomous(void) {
-    
+    devices::grabbyGrab.spin(vex::forward, 5, vex::pct);
+    devices::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
+    devices::liftyLift.stop();
+    drive::basic(3);
+    drive::basic(-6, 100);
+    devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
+    drive::basic(3);
+    devices::liftyLift.spinFor(vex::reverse, 750, vex::msec);
+    drive::basic(-6, 100);
+    devices::liftyLift.spinFor(500, vex::msec);
+    drive::prop(15, 100);
+    devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
+    turn::basic(90, 50);
+    devices::liftyLift.spinFor(vex::forward, 500, vex::msec);
+    drive::basic(22, 100);
+    devices::liftyLift.spin(vex::reverse, 100, vex::pct);
+    vex::wait(750, vex::msec);
+    devices::liftyLift.stop();
+    devices::grabbyGrab.spin(vex::reverse, 100, vex::pct);
+    drive::basic(-12, 100);
 }
 
 /* user control */
