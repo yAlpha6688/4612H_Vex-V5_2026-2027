@@ -13,10 +13,36 @@ namespace helpers {
         double distanceForWheels = 11 * konstants::pi * degreesToTurn / 360;
         return distance_to_degrees(distanceForWheels);
     }
-    void calibrateInertial(vex::inertial& inertial) {
+    void calibrate_inertial(vex::inertial& inertial) {
         inertial.calibrate();
         while (inertial.isCalibrating()) {
             vex::wait(100, vex::msec);
         }
+    }
+    int auton_toggler(vex::bumper& bumper) {
+        int timeCounter = 0;
+        int autonCounter = 0;
+        bool bumperWasPressed = false;
+        while (timeCounter < 30) {
+            if (bumper.pressing()) {
+                timeCounter++;
+                bumperWasPressed = true;
+            }
+            else {
+                timeCounter = 0;
+                if (bumperWasPressed) {
+                    autonCounter = (autonCounter == 0) ? 1 : 0;
+                    devices::clickyClick.rumble(".");
+                    devices::clickyClick.Screen.setCursor(1,1);
+                    devices::clickyClick.Screen.clearLine();
+                    if (autonCounter == 0) devices::clickyClick.Screen.print("Basic Right");
+                    else devices::clickyClick.Screen.print("Basic Left");
+                }
+                bumperWasPressed = false;
+            }
+            vex::wait(99, vex::msec);
+        }
+        devices::clickyClick.rumble("--");
+        return(autonCounter);
     }
 }

@@ -38,5 +38,14 @@ namespace helpers {
      * 
      * @returns Nothing
      */
-    void calibrateInertial(vex::inertial& inertial = devices::turnyTurn);
+    void calibrate_inertial(vex::inertial& inertial = devices::turnyTurn);
+
+    /**
+     * @brief toggle the auton; short press to change the auton and long press to confirm
+     * 
+     * @param bumper the bumper to use as the toggler
+     * 
+     * @returns Auton Number; 0 = Basic Right, 1 = Basic Left
+     */
+    int auton_toggler(vex::bumper& bumper = devices::pressyPress);
 }

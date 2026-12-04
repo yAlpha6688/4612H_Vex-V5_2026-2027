@@ -1,6 +1,8 @@
 #pragma once
 #include "vex.h"
 
+extern int autonSelector;
+
 namespace konstants {
     //dt values
     inline const vex::brakeType driveStopMode = vex::coast;
@@ -36,6 +38,9 @@ namespace konstants {
     };
 }
 namespace devices {
+    //brain
+    extern vex::brain thinkyThink;
+
     //dt motors - all green cartridges
     inline vex::motor driveMotorL1(vex::PORT2, vex::ratio18_1, true);
     inline vex::motor driveMotorL2(vex::PORT1, vex::ratio18_1, false);
@@ -50,7 +55,7 @@ namespace devices {
     //inertial sensor
     inline vex::inertial turnyTurn(vex::PORT8, vex::right);
     //controller
-    inline vex::controller clickyClick();
+    inline vex::controller clickyClick(vex::primary);
 
     //lift motors - both green cartridges
     inline vex::motor liftMotorL1(vex::PORT7, vex::ratio18_1, true   );
@@ -64,23 +69,7 @@ namespace devices {
 
     //claw intake - no cartridge
     inline vex::motor suckySuck1(vex::PORT11, false);
-}
-namespace changings {
-    //speed
-    inline bool fastMode = false;
-    inline double driveFactor = 1;
-    inline double turnFactor = 1;
 
-    //controller
-    inline double fwrd = 0;
-    inline double turn = 0;
-    //currently pressed bools
-    inline bool yPressed = false;
-    inline bool upPressed = false;
-    inline bool downPressed = false;
-
-    //was pressed bools
-    inline bool yWasPressed = false;
-    inline bool upWasPressed = false;
-    inline bool downWasPressed = false;
+    //bumper
+    inline vex::bumper pressyPress(thinkyThink.ThreeWirePort.H);
 }
