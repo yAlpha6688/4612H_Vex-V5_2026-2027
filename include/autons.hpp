@@ -1,4 +1,4 @@
-#include "vex.h"
+#pragma once
 #include "vars.hpp"
 
 namespace drive{

@@ -1,6 +1,7 @@
 #include "vex.h"
 #include "vars.hpp"
 #include "helpers.hpp"
+#include "devices.hpp"
 
 namespace helpers {
     double clamp(double value, double lo, double hi) {
@@ -25,7 +26,7 @@ namespace helpers {
         bool bumperWasPressed = false;
         while (timeCounter < 30) {
             if (bumper.pressing()) {
-                timeCounter++;
+                ++timeCounter;
                 bumperWasPressed = true;
             }
             else {
