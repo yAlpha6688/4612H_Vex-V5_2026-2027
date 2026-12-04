@@ -10,7 +10,7 @@
 #include "vex.h"
 #include "vars.hpp"
 #include "helpers.hpp"
-#include "autons.hpp"
+#include "macros.hpp"
 #include "devices.hpp"
 
 //competition
@@ -53,8 +53,8 @@ void autonomous(void) {
     vex::wait(250, vex::msec);
     devices::liftyLift.stop();
     macros::spin_toggle(2);
-    if (autonSelector == 0) macros::auton::forward_turn_90(konstants::Direction::right);
-    else if (autonSelector == 1) macros::auton::forward_turn_90(konstants::Direction::left);
+    if (autonSelector == 0) macros::forward_turn_90(konstants::Direction::right);
+    else if (autonSelector == 1) macros::forward_turn_90(konstants::Direction::left);
 }
 
 /* user control */
