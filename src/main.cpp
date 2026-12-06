@@ -58,6 +58,10 @@ void autonomous(void) {
     if (autonSelector == 0) macros::forward_turn_90(konstants::Direction::right);
     else if (autonSelector == 1) macros::forward_turn_90(konstants::Direction::left);
     */
+    things::grabbyGrab.spin(vex::forward, 5, vex::pct);
+    things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
+    vex::wait(250, vex::msec);
+    things::liftyLift.stop();
     drive::basic(22, 100);
     things::liftyLift.spin(vex::reverse, 100, vex::pct);
     vex::wait(900, vex::msec);
