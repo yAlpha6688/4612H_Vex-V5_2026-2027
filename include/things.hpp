@@ -1,7 +1,7 @@
 #pragma once
 #include "vex.h"
 
-namespace devices {
+namespace things {
     //brain
     extern vex::brain thinkyThink;
 

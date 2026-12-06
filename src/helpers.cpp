@@ -1,7 +1,7 @@
 #include "vex.h"
 #include "vars.hpp"
 #include "helpers.hpp"
-#include "devices.hpp"
+#include "things.hpp"
 
 namespace helpers {
     double clamp(double value, double lo, double hi) {
@@ -33,17 +33,17 @@ namespace helpers {
                 timeCounter = 0;
                 if (bumperWasPressed) {
                     autonCounter = (autonCounter == 0) ? 1 : 0;
-                    devices::clickyClick.rumble(".");
-                    devices::clickyClick.Screen.setCursor(1,1);
-                    devices::clickyClick.Screen.clearLine();
-                    if (autonCounter == 0) devices::clickyClick.Screen.print("Basic Right");
-                    else devices::clickyClick.Screen.print("Basic Left");
+                    things::clickyClick.rumble(".");
+                    things::clickyClick.Screen.setCursor(1,1);
+                    things::clickyClick.Screen.clearLine();
+                    if (autonCounter == 0) things::clickyClick.Screen.print("Basic Right");
+                    else things::clickyClick.Screen.print("Basic Left");
                 }
                 bumperWasPressed = false;
             }
             vex::wait(99, vex::msec);
         }
-        devices::clickyClick.rumble("--");
+        things::clickyClick.rumble("--");
         return(autonCounter);
     }
 }

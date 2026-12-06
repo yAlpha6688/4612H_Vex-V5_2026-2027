@@ -1,43 +1,43 @@
 #include "vex.h"
 #include "helpers.hpp"
 #include "auton_drive.hpp"
-#include "devices.hpp"
+#include "things.hpp"
 
 namespace drive{
     //functions
     void basic(double distance, int maxSpeed) {
         double target = helpers::distance_to_degrees(distance);
-        devices::DT.setVelocity(maxSpeed, vex::pct);
-        devices::DT.spinFor(target, vex::degrees);
+        things::DT.setVelocity(maxSpeed, vex::pct);
+        things::DT.spinFor(target, vex::degrees);
     }
     void prop(double distance, bool ynHeadingCorrection, int maxSpeed) {
-        devices::DT.stop();
+        things::DT.stop();
         double target = helpers::distance_to_degrees(distance);
-        double startHeading = devices::turnyTurn.rotation();
-        double position = (devices::leftDT.position(vex::degrees) + devices::rightDT.position(vex::degrees))/2;
+        double startHeading = things::turnyTurn.rotation();
+        double position = (things::leftDT.position(vex::degrees) + things::rightDT.position(vex::degrees))/2;
         target += position;
         double distanceError = target - position;
-        double headingError = startHeading - devices::turnyTurn.rotation();
+        double headingError = startHeading - things::turnyTurn.rotation();
         double headingCorrection = 0;
         double speed = 0;
         while (fabs(distanceError) > propTolerance) {
-            position = (devices::leftDT.position(vex::degrees) + devices::rightDT.position(vex::degrees))/2;
+            position = (things::leftDT.position(vex::degrees) + things::rightDT.position(vex::degrees))/2;
             distanceError = target - position;
             speed = helpers::clamp(propDriveKP * distanceError, -maxSpeed, maxSpeed);
             if (fabs(speed) < propMinSpeed) speed = (speed < 0) ? -propMinSpeed : propMinSpeed;
-            headingError = startHeading - devices::turnyTurn.rotation();
+            headingError = startHeading - things::turnyTurn.rotation();
             headingCorrection = (ynHeadingCorrection) ? headingError * propHeadingKP : 0;
-            devices::leftDT.spin(vex::forward, speed + headingCorrection, vex::percent);
-            devices::rightDT.spin(vex::forward, speed + headingCorrection, vex::percent);
+            things::leftDT.spin(vex::forward, speed + headingCorrection, vex::percent);
+            things::rightDT.spin(vex::forward, speed + headingCorrection, vex::percent);
             vex::wait(15, vex::msec);
         }
-        position = (devices::leftDT.position(vex::degrees) + devices::rightDT.position(vex::degrees))/2;
+        position = (things::leftDT.position(vex::degrees) + things::rightDT.position(vex::degrees))/2;
         distanceError = target - position;
         for (int i = 1; i <= propNumOvercorrections; i++) {
-            if (fabs(distanceError) > propTolerance) devices::DT.spinFor(distanceError, vex::degrees);
+            if (fabs(distanceError) > propTolerance) things::DT.spinFor(distanceError, vex::degrees);
             vex::wait(10, vex::msec);
         }
-        devices::DT.stop();
+        things::DT.stop();
         vex::wait(50, vex::msec);
     }
     void prop(double distance, int maxSpeed) {

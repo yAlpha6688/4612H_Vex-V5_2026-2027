@@ -39,7 +39,7 @@ namespace helpers {
      * 
      * @returns Nothing
      */
-    void calibrate_inertial(vex::inertial& inertial = devices::turnyTurn);
+    void calibrate_inertial(vex::inertial& inertial = things::turnyTurn);
 
     /**
      * @brief toggle the auton; short press to change the auton and long press to confirm
@@ -48,5 +48,5 @@ namespace helpers {
      * 
      * @returns Auton Number; 0 = Basic Right, 1 = Basic Left
      */
-    int auton_toggler(vex::bumper& bumper = devices::pressyPress);
+    int auton_toggler(vex::bumper& bumper = things::pressyPress);
 }
