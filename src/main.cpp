@@ -16,7 +16,7 @@
 //competition
 vex::competition fightyFight;
 //brain
-vex::brain thinkyThink;
+vex::brain things::thinkyThink;
 
 /* variables */
 int autonSelector = 0;
