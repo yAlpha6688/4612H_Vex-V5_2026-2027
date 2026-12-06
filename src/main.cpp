@@ -44,20 +44,25 @@ void pre_auton(void) {
     vex::wait(300, vex::msec);
     things::liftyLift.stop();
 
-    autonSelector = helpers::auton_toggler();
+    //autonSelector = helpers::auton_toggler();
 }
 
 /* auton */
 void autonomous(void) {
-    /*
+
     things::grabbyGrab.spin(vex::forward, 5, vex::pct);
     things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
     vex::wait(250, vex::msec);
     things::liftyLift.stop();
+    drive::basic(-4,100);
+    macros::spin_toggle(2);
+    macros::forward_turn_90(konstants::Direction::right);
+    /*
     macros::spin_toggle(2);
     if (autonSelector == 0) macros::forward_turn_90(konstants::Direction::right);
     else if (autonSelector == 1) macros::forward_turn_90(konstants::Direction::left);
     */
+    /*
     things::grabbyGrab.spin(vex::forward, 5, vex::pct);
     things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
     vex::wait(250, vex::msec);
@@ -68,6 +73,7 @@ void autonomous(void) {
     things::liftyLift.stop();
     things::grabbyGrab.spin(vex::reverse, 100, vex::pct);
     drive::basic(-6, 100);
+    */
 }
 
 /* user control */
