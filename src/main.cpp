@@ -12,6 +12,7 @@
 #include "helpers.hpp"
 #include "macros.hpp"
 #include "things.hpp"
+#include "auton_drive.hpp"
 
 //competition
 vex::competition fightyFight;
@@ -48,6 +49,7 @@ void pre_auton(void) {
 
 /* auton */
 void autonomous(void) {
+    /*
     things::grabbyGrab.spin(vex::forward, 5, vex::pct);
     things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
     vex::wait(250, vex::msec);
@@ -55,6 +57,13 @@ void autonomous(void) {
     macros::spin_toggle(2);
     if (autonSelector == 0) macros::forward_turn_90(konstants::Direction::right);
     else if (autonSelector == 1) macros::forward_turn_90(konstants::Direction::left);
+    */
+    drive::basic(22, 100);
+    things::liftyLift.spin(vex::reverse, 100, vex::pct);
+    vex::wait(900, vex::msec);
+    things::liftyLift.stop();
+    things::grabbyGrab.spin(vex::reverse, 100, vex::pct);
+    drive::basic(-6, 100);
 }
 
 /* user control */
