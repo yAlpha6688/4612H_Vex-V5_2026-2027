@@ -4,12 +4,12 @@
 		"json": 2
 	},
 	"project": {
-		"name": "testCompTemp",
+		"name": "4612H_Vex-V5_2026-2027",
 		"description": "",
 		"creationDate": "11/15/2026, 12:10:55 PM",
 		"platform": "V5",
 		"language": "cpp",
-		"slot": 2,
+		"slot": 3,
 		"sdkVersion": "V5_20240802_15_00_00",
 		"cpp": {
 			"includePath": [],

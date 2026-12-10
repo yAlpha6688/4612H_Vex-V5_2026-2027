@@ -13,11 +13,10 @@
 #include "macros.hpp"
 #include "things.hpp"
 #include "auton_drive.hpp"
+#include "auton_turn.hpp"
 
 //competition
-vex::competition fightyFight;
-//brain
-vex::brain things::thinkyThink;
+extern vex::competition Competition;
 
 /* variables */
 int autonSelector = 0;
@@ -38,7 +37,7 @@ void pre_auton(void) {
     things::grabbyGrab.setMaxTorque(100, vex::percent);
 
     things::suckySuck1.setStopping(vex::hold);
-    things::grabbyGrab.setMaxTorque(100, vex::percent);
+    things::suckySuck1.setMaxTorque(100, vex::percent);
 
     things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
     vex::wait(300, vex::msec);
@@ -50,49 +49,33 @@ void pre_auton(void) {
 /* auton */
 void autonomous(void) {
 
-    things::grabbyGrab.spin(vex::forward, 5, vex::pct);
-    things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
+    things::grabbyGrab.spin(vex::forward, 10, vex::pct);
+    things::leftDT.spin(vex::reverse, 50, vex::pct);
     vex::wait(250, vex::msec);
-    things::liftyLift.stop();
-    drive::basic(-4,100);
-    macros::spin_toggle(2);
-    macros::forward_turn_90(konstants::Direction::right);
-    /*
-    macros::spin_toggle(2);
-    if (autonSelector == 0) macros::forward_turn_90(konstants::Direction::right);
-    else if (autonSelector == 1) macros::forward_turn_90(konstants::Direction::left);
-    */
-    /*
-    things::grabbyGrab.spin(vex::forward, 5, vex::pct);
+    things::leftDT.stop();
+    macros::spin_toggle(1);
+    drive::basic(16, 100);
     things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
-    vex::wait(250, vex::msec);
+    vex::wait(500, vex::msec);
+    things::grabbyGrab.spin(vex::reverse, 50, vex::pct);
+    vex::wait(200, vex::msec);
     things::liftyLift.stop();
-    drive::basic(22, 100);
-    things::liftyLift.spin(vex::reverse, 100, vex::pct);
-    vex::wait(900, vex::msec);
-    things::liftyLift.stop();
-    things::grabbyGrab.spin(vex::reverse, 100, vex::pct);
-    drive::basic(-6, 100);
-    */
+    drive::basic(-6);
 }
 
 /* user control */
 void usercontrol(void) {
+    things::clickyClick.rumble("-");
     things::DT.setStopping(konstants::driveStopMode);
-    bool yPressed = false;
-    bool upPressed = false;
-    bool downPressed = false;
     bool yWasPressed = false;
-    bool upWasPressed = false;
-    bool downWasPressed = false;
+    bool aWasPressed = false;
     bool fastMode = false;
     double driveFactor = 1;
     double turnFactor = 1;
     while (true) {
         // Toggle only on the moment Y goes from released to pressed
-        yPressed = things::clickyClick.ButtonY.pressing();
-        upPressed = things::clickyClick.ButtonUp.pressing();
-        downPressed = things::clickyClick.ButtonDown.pressing();
+        bool yPressed = things::clickyClick.ButtonY.pressing();
+        bool aPressed = things::clickyClick.ButtonA.pressing();
         if (yPressed && !yWasPressed) fastMode = !fastMode;
         if (things::clickyClick.ButtonL1.pressing()) things::liftyLift.spin(vex::forward, konstants::liftUpSpeed, vex::pct);
         else if (things::clickyClick.ButtonL2.pressing()) things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
@@ -106,9 +89,9 @@ void usercontrol(void) {
         if (things::clickyClick.ButtonUp.pressing()) things::suckySuck1.spin(vex::reverse, konstants::suckSpeed, vex::pct);
         else if (things::clickyClick.ButtonDown.pressing()) things::suckySuck1.spin(vex::forward, konstants::suckSpeed, vex::pct);
         else if (things::clickyClick.ButtonX.pressing()) things::suckySuck1.stop();
+        else if (things::clickyClick.ButtonR1.pressing()) things::suckySuck1.spin(vex::reverse, konstants::suckSpeed, vex::pct);
         yWasPressed = yPressed;
-        upWasPressed = upPressed;
-        downWasPressed = downPressed;
+        aWasPressed = aPressed;
         if (fastMode) {
         driveFactor = 1.0;
         turnFactor = 0.5;
@@ -129,8 +112,8 @@ void usercontrol(void) {
 
 /* main */
 int main() {
-    fightyFight.autonomous(autonomous);
-    fightyFight.drivercontrol(usercontrol);
+    Competition.autonomous(autonomous);
+    Competition.drivercontrol(usercontrol);
 
     pre_auton();
 

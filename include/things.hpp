@@ -2,38 +2,40 @@
 #include "vex.h"
 
 namespace things {
-    //brain
     extern vex::brain thinkyThink;
 
     //dt motors - all green cartridges
-    inline vex::motor driveMotorL1(vex::PORT2, vex::ratio18_1, true);
-    inline vex::motor driveMotorL2(vex::PORT1, vex::ratio18_1, false);
-    inline vex::motor driveMotorR1(vex::PORT10, vex::ratio18_1, false);
-    inline vex::motor driveMotorR2(vex::PORT9, vex::ratio18_1, true);
+    extern vex::motor driveMotorL1;
+    extern vex::motor driveMotorL2;
+    extern vex::motor driveMotorR1;
+    extern vex::motor driveMotorR2;
 
     //dt motor groups
-    inline vex::motor_group leftDT(driveMotorL1, driveMotorL2);
-    inline vex::motor_group rightDT(driveMotorR1, driveMotorR2);
-    inline vex::motor_group DT(driveMotorL1, driveMotorL1, driveMotorR1, driveMotorR2);
+    extern vex::motor_group leftDT;
+    extern vex::motor_group rightDT;
+    extern vex::motor_group DT;
 
     //inertial sensor
-    inline vex::inertial turnyTurn(vex::PORT8, vex::right);
+    extern vex::inertial turnyTurn;
     //controller
-    inline vex::controller clickyClick(vex::primary);
+    extern vex::controller clickyClick;
 
     //lift motors - both green cartridges
-    inline vex::motor liftMotorL1(vex::PORT7, vex::ratio18_1, true   );
-    inline vex::motor liftMotorR1(vex::PORT6, vex::ratio18_1, false  );
+    extern vex::motor liftMotorL1;
+    extern vex::motor liftMotorR1;
 
     //lift motor group
-    inline vex::motor_group liftyLift(liftMotorL1,   liftMotorR1);
+    extern vex::motor_group liftyLift;
 
     //claw - no cartridge
-    inline vex::motor grabbyGrab(vex::PORT20, false);
+    extern vex::motor grabbyGrab;
 
     //claw intake - no cartridge
-    inline vex::motor suckySuck1(vex::PORT11, false);
+    extern vex::motor suckySuck1;
 
     //bumper
-    inline vex::bumper pressyPress(thinkyThink.ThreeWirePort.H);
+    extern vex::bumper pressyPress;
+
+    //toggle
+    extern vex::motor togglyToggle;
 }
