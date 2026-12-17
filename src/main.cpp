@@ -39,6 +39,9 @@ void pre_auton(void) {
     things::suckySuck1.setStopping(vex::hold);
     things::suckySuck1.setMaxTorque(100, vex::percent);
 
+    things::togglyToggle.setStopping(vex::hold);
+    things::togglyToggle.setMaxTorque(100, vex::pct);
+
     things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
     vex::wait(300, vex::msec);
     things::liftyLift.stop();
@@ -50,14 +53,12 @@ void pre_auton(void) {
 void autonomous(void) {
 
     things::grabbyGrab.spin(vex::forward, 10, vex::pct);
-    things::leftDT.spin(vex::reverse, 50, vex::pct);
-    vex::wait(250, vex::msec);
-    things::leftDT.stop();
-    macros::spin_toggle(1);
     things::DT.spin(vex::reverse, 100, vex::pct);
     vex::wait(500, vex::msec);
     things::DT.stop();
-    drive::basic(16, 100);
+
+    macros::spin_toggle(1);
+    drive::basic(50, 100);
 
 }
 
@@ -73,9 +74,8 @@ void usercontrol(void) {
     while (true) {
         // Toggle only on the moment Y goes from released to pressed
         bool yPressed = things::clickyClick.ButtonY.pressing();
-        bool aPressed = things::clickyClick.ButtonA.pressing();
         if (yPressed && !yWasPressed) fastMode = !fastMode;
-        if (aPressed && !aWasPressed) macros::spin_toggle(1);
+        if (things::clickyClick.ButtonA.pressing()) things::togglyToggle.spin(vex::forward, 100, vex::pct);
         if (things::clickyClick.ButtonL1.pressing()) things::liftyLift.spin(vex::forward, konstants::liftUpSpeed, vex::pct);
         else if (things::clickyClick.ButtonL2.pressing()) things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
         else things::liftyLift.stop();
@@ -90,7 +90,6 @@ void usercontrol(void) {
         else if (things::clickyClick.ButtonX.pressing()) things::suckySuck1.stop();
         else if (things::clickyClick.ButtonR1.pressing()) things::suckySuck1.spin(vex::reverse, konstants::suckSpeed, vex::pct);
         yWasPressed = yPressed;
-        aWasPressed = aPressed;
         if (fastMode) {
         driveFactor = 1.0;
         turnFactor = 0.5;

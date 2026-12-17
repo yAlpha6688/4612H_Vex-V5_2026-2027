@@ -7,8 +7,9 @@ namespace macros {
     void spin_toggle(int numberOfTurns) {
         for (int i = 0; i < numberOfTurns; i++) {
             things::togglyToggle.spin(vex::forward, 100, vex::pct);
-            vex::wait(200, vex::msec);
+            vex::wait(250, vex::msec);
         }
+        things::togglyToggle.stop();
     }
     void forward_turn_90(konstants::Direction direction) {
         //drive::prop(15, 100);
