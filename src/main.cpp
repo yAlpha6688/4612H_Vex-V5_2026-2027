@@ -54,13 +54,11 @@ void autonomous(void) {
     vex::wait(250, vex::msec);
     things::leftDT.stop();
     macros::spin_toggle(1);
-    drive::basic(16, 100);
-    things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
+    things::DT.spin(vex::reverse, 100, vex::pct);
     vex::wait(500, vex::msec);
-    things::grabbyGrab.spin(vex::reverse, 50, vex::pct);
-    vex::wait(200, vex::msec);
-    things::liftyLift.stop();
-    drive::basic(-6);
+    things::DT.stop();
+    drive::basic(16, 100);
+
 }
 
 /* user control */
@@ -77,6 +75,7 @@ void usercontrol(void) {
         bool yPressed = things::clickyClick.ButtonY.pressing();
         bool aPressed = things::clickyClick.ButtonA.pressing();
         if (yPressed && !yWasPressed) fastMode = !fastMode;
+        if (aPressed && !aWasPressed) macros::spin_toggle(1);
         if (things::clickyClick.ButtonL1.pressing()) things::liftyLift.spin(vex::forward, konstants::liftUpSpeed, vex::pct);
         else if (things::clickyClick.ButtonL2.pressing()) things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
         else things::liftyLift.stop();
