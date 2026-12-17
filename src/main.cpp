@@ -76,6 +76,7 @@ void usercontrol(void) {
         bool yPressed = things::clickyClick.ButtonY.pressing();
         if (yPressed && !yWasPressed) fastMode = !fastMode;
         if (things::clickyClick.ButtonA.pressing()) things::togglyToggle.spin(vex::forward, 100, vex::pct);
+        else things::togglyToggle.stop();
         if (things::clickyClick.ButtonL1.pressing()) things::liftyLift.spin(vex::forward, konstants::liftUpSpeed, vex::pct);
         else if (things::clickyClick.ButtonL2.pressing()) things::liftyLift.spin(vex::reverse, konstants::liftDownSpeed, vex::pct);
         else things::liftyLift.stop();
